@@ -40,7 +40,7 @@ export default function LanguageGrid({
                 title={verifiedLabel}
                 aria-label={verifiedLabel}
               >
-                <BadgeCheck aria-hidden="true" className="size-5" strokeWidth={2} />
+                <BadgeCheck aria-hidden="true" className="size-[1.25rem]" strokeWidth={2} />
               </span>
             )}
             <span className="font-display text-2xl font-bold leading-tight text-text">
@@ -59,7 +59,7 @@ export default function LanguageGrid({
               */}
               <ArrowRight
                 aria-hidden="true"
-                className="size-4 opacity-0 transition-opacity group-hover:opacity-100 rtl:rotate-180"
+                className="size-[1rem] opacity-0 transition-opacity group-hover:opacity-100 rtl:rotate-180"
                 strokeWidth={2.5}
               />
             </span>

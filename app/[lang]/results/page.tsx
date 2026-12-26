@@ -97,7 +97,7 @@ export default function ResultsPage() {
           className="btn-primary sheen pop"
         >
           {t(langCode, "results.empty.action")}
-          <ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" strokeWidth={2.5} />
+          <ArrowRight aria-hidden="true" className="size-[1.25rem] rtl:rotate-180" strokeWidth={2.5} />
         </button>
       </div>
     );

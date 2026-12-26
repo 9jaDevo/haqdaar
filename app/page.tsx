@@ -106,7 +106,7 @@ export default function Home() {
                   {HERO.start.en}
                 </span>
               </span>
-              <ArrowDown aria-hidden="true" className="size-5 shrink-0" strokeWidth={2.5} />
+              <ArrowDown aria-hidden="true" className="size-[1.25rem] shrink-0" strokeWidth={2.5} />
             </a>
           </div>
 
@@ -200,7 +200,7 @@ export default function Home() {
               const Icon = TRUST_ICON[item.key];
               return (
                 <li key={item.title.en} className="min-w-0">
-                  <Icon aria-hidden="true" className="size-6 text-accent" strokeWidth={2} />
+                  <Icon aria-hidden="true" className="size-[1.5rem] text-accent" strokeWidth={2} />
                   <h3 className="font-display mt-3 text-base font-bold leading-tight text-text">
                     <Pair text={item.title} />
                   </h3>

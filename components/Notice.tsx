@@ -16,7 +16,7 @@ export default function Notice({ children }: { children: ReactNode }) {
       role="note"
       className="flex gap-3 rounded-[var(--radius-lg)] border border-accent-soft-border bg-accent-soft p-4"
     >
-      <Info aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-accent" strokeWidth={2} />
+      <Info aria-hidden="true" className="mt-0.5 size-[1.5rem] shrink-0 text-accent" strokeWidth={2} />
       <div className="min-w-0 text-base leading-relaxed text-text">{children}</div>
     </div>
   );

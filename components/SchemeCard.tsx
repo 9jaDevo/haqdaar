@@ -52,7 +52,7 @@ function Section({
   return (
     <section className="border-t border-border pt-5">
       <h4 className="mb-3 flex items-center gap-2.5 text-lg font-bold text-text-muted">
-        <Icon aria-hidden="true" className="size-5 shrink-0 text-text-faint" strokeWidth={2} />
+        <Icon aria-hidden="true" className="size-[1.25rem] shrink-0 text-text-faint" strokeWidth={2} />
         {label}
       </h4>
       {children}
@@ -114,7 +114,7 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
             <h4 className="mb-3 flex items-center gap-2.5 text-lg font-bold text-text-muted">
               <ListChecks
                 aria-hidden="true"
-                className="size-5 shrink-0 text-text-faint"
+                className="size-[1.25rem] shrink-0 text-text-faint"
                 strokeWidth={2}
               />
               {t(langCode, "results.documents")}
@@ -132,7 +132,7 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
                 >
                   <Square
                     aria-hidden="true"
-                    className="mt-1 size-6 shrink-0 text-border-strong"
+                    className="mt-1 size-[1.5rem] shrink-0 text-border-strong"
                     strokeWidth={2}
                   />
                   <span>{show(doc)}</span>
@@ -178,7 +178,7 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
 
         {stateTopUpPossible && (
           <p className="flex gap-3 rounded-[var(--radius-lg)] bg-neutral-soft p-4 text-xl leading-relaxed text-text-muted">
-            <Plus aria-hidden="true" className="mt-1 size-5 shrink-0 text-text-faint" />
+            <Plus aria-hidden="true" className="mt-1 size-[1.25rem] shrink-0 text-text-faint" />
             <span>{t(langCode, "results.stateTopUp")}</span>
           </p>
         )}
@@ -205,7 +205,7 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4 hover:text-accent-hover"
             >
-              <ExternalLink aria-hidden="true" className="me-1.5 inline size-5 align-[-4px]" />
+              <ExternalLink aria-hidden="true" className="me-1.5 inline size-[1.25rem] align-[-4px]" />
               {t(langCode, "results.source")}
               {sources.length > 1 ? ` ${index + 1}` : ""}
             </a>

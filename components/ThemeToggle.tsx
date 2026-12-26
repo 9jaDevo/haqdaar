@@ -73,7 +73,7 @@ export default function ThemeToggle({ langCode }: { langCode: string }) {
       title={label}
       className="pop bubble border border-border bg-surface text-text-muted hover:text-accent"
     >
-      <Icon aria-hidden="true" className="size-6" strokeWidth={2} suppressHydrationWarning />
+      <Icon aria-hidden="true" className="size-[1.5rem]" strokeWidth={2} suppressHydrationWarning />
     </button>
   );
 }

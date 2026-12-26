@@ -80,7 +80,7 @@ export default function Question({
               href="/"
               className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-md)] px-2 text-base font-medium text-text-faint no-underline hover:text-accent"
             >
-              <Home aria-hidden="true" className="size-5" strokeWidth={2} />
+              <Home aria-hidden="true" className="size-[1.25rem]" strokeWidth={2} />
               {exitLabel}
             </Link>
           </div>
@@ -105,7 +105,7 @@ export default function Question({
             onClick={onBack}
             className="mb-4 inline-flex min-h-11 w-fit items-center gap-2 rounded-[var(--radius-md)] px-3 py-2 text-lg font-medium text-text-muted transition-colors hover:bg-neutral-soft hover:text-text active:scale-95"
           >
-            <ArrowLeft aria-hidden="true" className="size-5 rtl:rotate-180" strokeWidth={2} />
+            <ArrowLeft aria-hidden="true" className="size-[1.25rem] rtl:rotate-180" strokeWidth={2} />
             {backLabel}
           </button>
         )}
@@ -145,7 +145,7 @@ export default function Question({
               className="btn-primary sheen pop mt-8 w-full text-xl"
             >
               {primary.label}
-              <ArrowRight aria-hidden="true" className="size-6 rtl:rotate-180" strokeWidth={2.5} />
+              <ArrowRight aria-hidden="true" className="size-[1.5rem] rtl:rotate-180" strokeWidth={2.5} />
             </button>
           )}
         </div>

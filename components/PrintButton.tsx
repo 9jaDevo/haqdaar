@@ -15,7 +15,7 @@ export default function PrintButton({ label }: { label: string }) {
       onClick={() => window.print()}
       className="btn-secondary pop w-full text-lg print:hidden"
     >
-      <Printer aria-hidden="true" className="size-5" strokeWidth={2} />
+      <Printer aria-hidden="true" className="size-[1.25rem]" strokeWidth={2} />
       {label}
     </button>
   );
