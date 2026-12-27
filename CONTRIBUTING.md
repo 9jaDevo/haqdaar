@@ -90,7 +90,7 @@ The scheme details are reviewed separately. Their flag is `reviewed` in [`conten
 
 **Every number, document and exclusion needs an official source.** That means a `.gov.in` or `.nic.in` page, or the site of the body that officially runs the scheme (for example PFRDA for Atal Pension Yojana). News sites, blogs, exam-preparation sites, Wikipedia and AI answers can help you find the official page, but they are never the source.
 
-If you can't write code, open a ["New scheme"](https://github.com/waazy-w/haqdaar/issues/new/choose) or ["Wrong or outdated rule"](https://github.com/waazy-w/haqdaar/issues/new/choose) issue with the official links. That research is most of the work.
+If you can't write code, open a ["New scheme"](https://github.com/sattiku/haqdaar/issues/new/choose) or ["Wrong or outdated rule"](https://github.com/sattiku/haqdaar/issues/new/choose) issue with the official links. That research is most of the work.
 
 1. **Research.** Open the official pages yourself. Add `docs/research/<scheme>.md` in the same format as [pmjjby.md](docs/research/pmjjby.md): what you opened, each value with its link, conflicts between sources, and what you could *not* verify.
 2. **Look hard at the edges.** "18 to 40" can mean "until the 40th birthday" or "including age 40". [apy.md](docs/research/apy.md) shows how this changes the answer.
@@ -108,7 +108,7 @@ If a value can't be verified, leave the scheme unregistered and say so in the pu
 
 ## Improve the code
 
-You need Node.js 24 (see [`.nvmrc`](.nvmrc)). No API key is needed for anything here.
+You need Node.js 24 (see [`.nvmrc`](.nvmrc)). No API key or server is needed.
 
 ```bash
 npm ci
@@ -125,13 +125,15 @@ npm run lint
 npm run build
 ```
 
+The build writes the site to `out/`. To look at it, run `python3 -m http.server -d out`.
+
 The build downloads fonts from Google, and `test:rules` installs the [rules package](packages/rules/) in an empty project, so both need the internet. `npm test` doesn't.
 
 Read [docs/architecture.md](docs/architecture.md) first. A few rules don't bend:
 
-- **Code decides eligibility. The model only explains.** Nothing a model writes may affect an outcome.
-- **Nothing is stored or logged.** No analytics, no cookies, no answers in URLs or logs.
-- **It must work with no API key**, and tests must never call a real API.
+- **Only the rules decide eligibility.** The wording of a card comes from the rule file or its translation, and may not affect an outcome.
+- **Answers never leave the device.** No analytics, no cookies, no answers in URLs or requests, nothing stored.
+- **It must work as plain files.** The site has no server, so no API routes, middleware or request headers. Tests must not use the network.
 - **Every visible word goes through `content/i18n`**, in all thirteen languages. Mark new machine translations in the pull request.
 - **It must work for its users:** cheap phones, slow connections, screen readers, large text, and right-to-left Urdu. Use `ms-`/`me-`/`text-start`, not `ml-`/`mr-`/`text-left`.
 
@@ -147,7 +149,7 @@ This project uses a recent Next.js. If something looks unfamiliar, the matching 
 
 1. Add a row to `LANGUAGES` in [`lib/languages.ts`](lib/languages.ts) with `nativeSpeakerReviewed: false`.
 2. Create `content/i18n/<code>.ts` with every key from [`keys.ts`](content/i18n/keys.ts), starting with the same "Native-speaker reviewed: NO" comment as the others. Register it in [`content/i18n/index.ts`](content/i18n/index.ts).
-3. If the script is new, add its Noto Sans font in [`app/layout.tsx`](app/layout.tsx) and to `--font-script-stack` in [`app/globals.css`](app/globals.css).
+3. If the script is new, add its Noto Sans font in [`app/SiteLayout.tsx`](app/SiteLayout.tsx) and to `--font-script-stack` in [`app/globals.css`](app/globals.css).
 4. Update the counts in [`tests/languages.test.ts`](tests/languages.test.ts).
 
 ## Pull requests

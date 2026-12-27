@@ -16,13 +16,13 @@
 You need [Node.js](https://nodejs.org) 24 (tested with 24.18.0) and npm. No API key or account.
 
 ```bash
-git clone https://github.com/waazy-w/haqdaar.git
+git clone https://github.com/sattiku/haqdaar.git
 cd haqdaar
 npm ci
 npm run dev
 ```
 
-Open <http://localhost:3000>, pick a language and answer the questions. Without an API key, the scheme details come from the rule files: in Bengali, Hindi, Marathi, Tamil, Telugu, Urdu and English, and in English for the other six languages. The eligibility answers are the same in every language.
+Open <http://localhost:3000>, pick a language and answer the questions. The scheme details are shown in Bengali, Hindi, Marathi, Tamil, Telugu, Urdu and English, and in English for the other six languages. The eligibility answers are the same in every language.
 
 ## Three ways to help
 
@@ -32,9 +32,9 @@ Open <http://localhost:3000>, pick a language and answer the questions. Without 
 | **Add or fix a scheme** | Patience with official documents. A little TypeScript helps. | [Scheme guide](CONTRIBUTING.md#add-or-fix-a-scheme) |
 | **Improve the code** | TypeScript and React. | [Developer guide](CONTRIBUTING.md#improve-the-code) |
 
-**New here?** Pick a [good first issue](https://github.com/waazy-w/haqdaar/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+**New here?** Pick a [good first issue](https://github.com/sattiku/haqdaar/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
-Found a wrong rule? [Report it](https://github.com/waazy-w/haqdaar/issues/new/choose) with a link to the official page.
+Found a wrong rule? [Report it](https://github.com/sattiku/haqdaar/issues/new/choose) with a link to the official page.
 
 ## What it does
 
@@ -53,13 +53,12 @@ It covers eleven central government schemes:
 
 ## How it works
 
-**Code decides eligibility. The model only explains.**
+**Everything runs in the person's browser. Answers never leave their device.**
 
-1. [`lib/engine/evaluate.ts`](lib/engine/evaluate.ts) checks the answers against hand-written rule files in [`lib/rules/`](lib/rules/). It is a pure function with no network and no model.
-2. If an `ANTHROPIC_API_KEY` is set, Claude rewrites that decision in simple words in the person's language. It cannot change the decision.
-3. [`lib/explain/verify.ts`](lib/explain/verify.ts) discards invented rupee amounts and document lists of the wrong length. If anything fails, the person sees the rule file's own words.
+1. [`lib/engine/evaluate.ts`](lib/engine/evaluate.ts) checks the answers against hand-written rule files in [`lib/rules/`](lib/rules/). It is a pure function with no network and no AI.
+2. [`lib/explain/`](lib/explain/) puts each decision into words, using only the rule file's own text or its stored translation in [`content/schemes/`](content/schemes/).
 
-Answers are never stored or logged. With a key set, some facts derived from them are sent to the Anthropic API: read [exactly what is sent](docs/privacy.md).
+The site is plain files with no server behind it. Read [exactly what the network sees](docs/privacy.md).
 
 ## Use the rules in your own project
 
@@ -67,8 +66,8 @@ The rules and the function that checks them are also a small package, [`haqdaar-
 
 ## Learn more
 
-- [Architecture](docs/architecture.md): the rules engine, the explanation layer, fonts, right-to-left layout, rate limiting
-- [Privacy](docs/privacy.md): what is kept, and what leaves the server
+- [Architecture](docs/architecture.md): the rules engine, the wording of results, fonts, right-to-left layout, static hosting
+- [Privacy](docs/privacy.md): what is kept, and what the network sees
 - [Research notes](docs/research/): the evidence behind each rule, including what could not be verified
 - [Design](docs/design.md): the original reasoning
 
