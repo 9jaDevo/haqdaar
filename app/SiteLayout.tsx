@@ -217,7 +217,7 @@ export default function SiteLayout({
         />
       </head>
       <body className="flex min-h-full flex-col bg-bg text-text">
-        <SkipLink />
+        <SkipLink label={t(langCode, "nav.skip")} />
 
         {/* On a phone held sideways, or at 400% zoom, the header would cover a third of the page. */}
         <header className="sticky top-0 z-20 border-b [@media(height<30rem)]:static border-border bg-bg/85 backdrop-blur-md">
