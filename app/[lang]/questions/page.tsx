@@ -91,13 +91,6 @@ function nextVisibleIndex(from: number, answers: PartialAnswers): number | null 
   return null;
 }
 
-function prevVisibleIndex(from: number, answers: PartialAnswers): number | null {
-  for (let i = from - 1; i >= 0; i--) {
-    if (isStepVisible(STEP_IDS[i], answers)) return i;
-  }
-  return null;
-}
-
 const CHOICE_BUTTON_CLASS =
   "pop flex min-h-[3.75rem] w-full items-center justify-between gap-2 rounded-[var(--radius-lg)] border border-border bg-surface px-2 py-4 text-start text-xl text-text shadow-[var(--shadow-sm)] hover:border-border-strong sm:gap-3 sm:px-5 data-[selected=true]:border-accent data-[selected=true]:bg-accent-soft data-[selected=true]:font-semibold data-[selected=true]:text-text data-[selected=true]:shadow-[var(--shadow-pop)]";
 
@@ -230,6 +223,42 @@ export default function Questionnaire() {
   const [submitting, setSubmitting] = useState(false);
   const [submitFailed, setSubmitFailed] = useState(false);
 
+  // History holds only the number shown in the progress bar. Keep the mapping to
+  // actual questions here, since the percentage question can be skipped.
+  const [visited, setVisited] = useState([0]);
+  const rewound = useRef(false);
+
+  useEffect(() => {
+    // Question scrolls the heading into view. Restoring the old scroll position can hide it.
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+
+    // Reloading or returning from results starts with no answers, back at question one.
+    const step = window.history.state?.haqdaarStep;
+    if (!rewound.current && Number.isInteger(step) && step > 1 && step <= STEP_IDS.length) {
+      // History moves asynchronously. Replaying this effect must not go back twice.
+      rewound.current = true;
+      window.history.go(1 - step);
+    }
+    return () => {
+      window.history.scrollRestoration = previous;
+    };
+  }, []);
+
+  useEffect(() => {
+    function restoreQuestion(event: PopStateEvent) {
+      const step = event.state?.haqdaarStep;
+      if (!Number.isInteger(step)) return;
+      const index = visited[step - 1];
+      if (index === undefined) return; // No answers for this step after a reload.
+      // A reload can rewind to question one after the person has started typing there.
+      if (index !== stepIndex) setNumberDraft(null);
+      setStepIndex(index);
+    }
+    window.addEventListener("popstate", restoreQuestion);
+    return () => window.removeEventListener("popstate", restoreQuestion);
+  }, [visited, stepIndex]);
+
   // Fetch the rules and this language's scheme texts while the person is answering, so they are
   // already here at the end. If this fails, `submit` tries again and can report it.
   useEffect(() => {
@@ -249,12 +278,8 @@ export default function Questionnaire() {
     stepIndex === 0
       ? undefined
       : () => {
-          const prev = prevVisibleIndex(stepIndex, answers);
-          if (prev !== null) {
-            ignoreDoubleTap();
-            setStepIndex(prev);
-            setNumberDraft(null);
-          }
+          ignoreDoubleTap();
+          window.history.back();
         };
 
   async function submit(finalAnswers: PartialAnswers) {
@@ -282,6 +307,10 @@ export default function Questionnaire() {
     setNumberDraft(null);
     const next = nextVisibleIndex(stepIndex, updated);
     if (next !== null) {
+      if (stepIndex === 0) window.history.replaceState({ haqdaarStep: 1 }, "");
+      window.history.pushState({ haqdaarStep: progress.step + 1 }, "");
+      // A new answer after Back replaces the forward path in both histories.
+      setVisited([...visited.slice(0, progress.step), next]);
       setStepIndex(next);
     } else {
       void submit(updated);
