@@ -461,6 +461,7 @@ export default function Questionnaire() {
           validationMessage={
             submitFailed ? t(langCode, "error.generic") : undefined
           }
+          validationRole="alert"
           primary={{
             label: submitting
               ? t(langCode, "status.loading")
@@ -486,11 +487,6 @@ export default function Questionnaire() {
               onSelect={(value) => setAnswers((prev) => ({ ...prev, stateCode: value }))}
             />
           </div>
-          {submitFailed && (
-            <p role="alert" className="mt-4 text-xl text-pending">
-              {t(langCode, "error.generic")}
-            </p>
-          )}
         </Question>
       );
     }

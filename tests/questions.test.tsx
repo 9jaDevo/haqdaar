@@ -141,12 +141,20 @@ describe("questionnaire branching", () => {
     answerLeadingNumericSteps();
     finish();
 
-    expect((await screen.findByRole("alert")).textContent).toMatch(/Please try again/);
-    expect(push).not.toHaveBeenCalled();
-
-    delete SCHEME_TRANSLATIONS["en-IN"];
+    const message = "Something went wrong. Please try again.";
+    try {
+      const alert = await screen.findByRole("alert");
+      expect(alert.textContent).toBe(message);
+      expect(screen.getAllByText(message)).toEqual([alert]);
+      expect(alert.previousElementSibling?.id).toBe("question-example");
+      expect(alert.nextElementSibling).toBe(screen.getByRole("button", { name: "Show what I can get" }));
+      expect(push).not.toHaveBeenCalled();
+    } finally {
+      delete SCHEME_TRANSLATIONS["en-IN"];
+    }
     fireEvent.click(screen.getByText("Show what I can get"));
     await waitFor(() => expect(push).toHaveBeenCalledWith("/en-IN/results/"));
+    expect(screen.queryByText(message)).toBeNull();
   });
 });
 
@@ -343,6 +351,7 @@ describe("§11 question flow affordances", () => {
     render(<Questionnaire />);
     fireEvent.change(screen.getByLabelText("How old are you?"), { target: { value: "999" } });
     expect(screen.getByRole("status").textContent).toMatch(/Write a number/i);
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 
   it("releases a focused number field on wheel without cancelling page scrolling", () => {
