@@ -2,6 +2,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup, waitFor, within } from "@testing-library/react";
 import SchemeCard from "@/components/SchemeCard";
 import { formatCheckedOn } from "@/lib/formatDate";
+import { SITE_URL } from "@/lib/config";
 
 const push = vi.fn();
 const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
@@ -263,6 +264,21 @@ describe("ResultsPage groups", () => {
     setPendingResults({ results: [result], langCode: "en-IN" });
     render(<ResultsPage />);
     expect(await screen.findByText(/This is not a decision/)).toBeDefined();
+  });
+});
+
+describe("Printed results", () => {
+  it.each(["en-IN", "ur-IN"])("prints the site address once and left to right in %s", async (langCode) => {
+    langRef.current = langCode;
+    setPendingResults({ results: [result], langCode });
+    render(<ResultsPage />);
+    await screen.findByText("Fixture Pension");
+
+    const addresses = screen.getAllByText(SITE_URL);
+    expect(addresses).toHaveLength(1);
+    expect(addresses[0].getAttribute("dir")).toBe("ltr");
+    expect(addresses[0].classList.contains("hidden")).toBe(true);
+    expect(addresses[0].classList.contains("print:block")).toBe(true);
   });
 });
 

@@ -7,6 +7,7 @@ import SchemeCard from "@/components/SchemeCard";
 import PrintButton from "@/components/PrintButton";
 import { t } from "@/content/i18n";
 import { getLanguage } from "@/lib/languages";
+import { SITE_URL } from "@/lib/config";
 import { takePendingResults, type PendingResults } from "@/lib/resultsStore";
 import type { Outcome } from "@/lib/rules/types";
 import type { MessageKey } from "@/content/i18n";
@@ -144,6 +145,9 @@ export default function ResultsPage() {
 
           <p className="mt-8 border-t border-border pt-6 text-base leading-relaxed text-text-muted">
             {t(langCode, "results.disclaimer")}
+          </p>
+          <p dir="ltr" className="mt-2 hidden text-base text-text-muted print:block">
+            {SITE_URL}
           </p>
 
           {!language.nativeSpeakerReviewed && (
