@@ -177,3 +177,15 @@ describe("the home page title", () => {
   });
 });
 
+describe("content security policy", () => {
+  const source = readFileSync("app/SiteLayout.tsx", "utf8");
+  it("is present in the production build", () => {
+    expect(source).toContain('httpEquiv="Content-Security-Policy"');
+    expect(source).toContain("default-src 'none'");
+    expect(source).toContain("form-action 'none'");
+    expect(source).toContain("base-uri 'none'");
+  });
+  it("is only added for the production build", () => {
+    expect(source).toMatch(/process\.env\.NODE_ENV === "production"/);
+  });
+});
