@@ -144,10 +144,8 @@ export default function ResultsPage() {
           </div>
 
           <p className="mt-8 border-t border-border pt-6 text-base leading-relaxed text-text-muted">
-            {t(langCode, "results.disclaimer")}
-          </p>
-          <p dir="ltr" className="mt-2 hidden text-base text-text-muted print:block">
-            {SITE_URL}
+            {t(langCode, "results.disclaimer")}{" "}
+            <span dir="ltr" className="hidden print:inline">{SITE_URL}</span>
           </p>
 
           {!language.nativeSpeakerReviewed && (

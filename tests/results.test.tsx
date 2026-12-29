@@ -3,6 +3,7 @@ import { render, screen, cleanup, waitFor, within } from "@testing-library/react
 import SchemeCard from "@/components/SchemeCard";
 import { formatCheckedOn } from "@/lib/formatDate";
 import { SITE_URL } from "@/lib/config";
+import { t } from "@/content/i18n";
 
 const push = vi.fn();
 const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
@@ -268,7 +269,7 @@ describe("ResultsPage groups", () => {
 });
 
 describe("Printed results", () => {
-  it.each(["en-IN", "ur-IN"])("prints the site address once and left to right in %s", async (langCode) => {
+  it.each(LANGUAGES.map(({ code }) => code))("prints the site address inline and left to right in %s", async (langCode) => {
     langRef.current = langCode;
     setPendingResults({ results: [result], langCode });
     render(<ResultsPage />);
@@ -278,7 +279,12 @@ describe("Printed results", () => {
     expect(addresses).toHaveLength(1);
     expect(addresses[0].getAttribute("dir")).toBe("ltr");
     expect(addresses[0].classList.contains("hidden")).toBe(true);
-    expect(addresses[0].classList.contains("print:block")).toBe(true);
+    expect(addresses[0].classList.contains("print:inline")).toBe(true);
+    expect(addresses[0].tagName).toBe("SPAN");
+    expect(addresses[0].parentElement?.tagName).toBe("P");
+    expect(addresses[0].parentElement?.textContent).toBe(
+      `${t(langCode, "results.disclaimer")} ${SITE_URL}`,
+    );
   });
 });
 
