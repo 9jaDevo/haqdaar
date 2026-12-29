@@ -24,7 +24,7 @@ export const KEYS = [
   "error.generic",
   "theme.light", "theme.dark",
   "nav.progress",
-  "footer.notGovernment",
+  "footer.notGovernment", "footer.report",
   "validation.range", "validation.decimalRange", "validation.zeroOrMore",
   "nav.exit",
   "results.print", "results.title",

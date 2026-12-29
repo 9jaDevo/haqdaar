@@ -56,6 +56,7 @@ const messages: Record<MessageKey, string> = {
   "theme.dark": "Dark",
   "nav.progress": "How far you have come",
   "footer.notGovernment": "This is not a government website. The office decides what you receive.",
+  "footer.report": "Something wrong on this website? Tell us",
   "validation.range": "Write a whole number from {min} to {max}.",
   "validation.decimalRange": "Write a number from {min} to {max}.",
   "validation.zeroOrMore": "Write 0 or a larger number.",

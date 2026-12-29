@@ -59,6 +59,7 @@ const messages: Record<MessageKey, string> = {
   "theme.dark": "আন্ধাৰ",
   "nav.progress": "আপুনি কিমান দূৰ আহিছে",
   "footer.notGovernment": "এইটো চৰকাৰী ৱেবছাইট নহয়। আপুনি কি পাব সেয়া কাৰ্যালয়ে ঠিক কৰে।",
+  "footer.report": "এই ৱেবছাইটত কিবা ভুল আছে? আমাক জনাওক",
   "validation.range": "{min}ৰ পৰা {max}লৈ এটা পূৰ্ণ সংখ্যা লিখক।",
   "validation.decimalRange": "{min}ৰ পৰা {max}লৈ এটা সংখ্যা লিখক।",
   "validation.zeroOrMore": "0 বা তাতকৈ ডাঙৰ সংখ্যা লিখক।",

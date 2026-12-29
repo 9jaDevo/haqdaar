@@ -59,6 +59,7 @@ const messages: Record<MessageKey, string> = {
   "theme.dark": "చీకటి",
   "nav.progress": "మీరు ఎంత దూరం వచ్చారు",
   "footer.notGovernment": "ఇది ప్రభుత్వ వెబ్‌సైట్ కాదు. మీకు ఏమి లభిస్తుందో కార్యాలయం నిర్ణయిస్తుంది.",
+  "footer.report": "ఈ వెబ్‌సైట్‌లో ఏదైనా తప్పు ఉందా? మాకు చెప్పండి",
   "validation.range": "{min} నుండి {max} వరకు ఒక పూర్ణ సంఖ్య రాయండి.",
   "validation.decimalRange": "{min} నుండి {max} వరకు ఒక సంఖ్య రాయండి.",
   "validation.zeroOrMore": "0 లేదా అంతకంటే పెద్ద సంఖ్య రాయండి.",
