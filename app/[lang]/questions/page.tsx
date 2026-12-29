@@ -167,6 +167,7 @@ function ChoiceButtons({
 function NumberField({
   autoFocus,
   value,
+  invalid,
   onChange,
   dir,
   unit,
@@ -174,6 +175,7 @@ function NumberField({
 }: {
   autoFocus: boolean;
   value: string;
+  invalid: boolean;
   onChange: (value: string, badInput: boolean) => void;
   dir: "ltr" | "rtl";
   /**
@@ -206,7 +208,8 @@ function NumberField({
       type="number"
       inputMode="decimal"
       autoFocus={autoFocus}
-      aria-describedby="question-example"
+      aria-invalid={invalid || undefined}
+      aria-describedby={invalid ? "question-example question-problem" : "question-example"}
       // Let the page scroll instead of stepping a focused number input.
       onWheel={(e) => e.currentTarget.blur()}
       onKeyDown={(e) => {
@@ -378,6 +381,7 @@ export default function Questionnaire() {
       Number.isFinite(parsedValue) &&
       (!isInt || Number.isInteger(parsedValue)) &&
       FIELD_SHAPE[field].safeParse(parsedValue).success;
+    const validationMessage = hasInput && !valid ? t(langCode, "validation.number") : undefined;
     const isLastVisibleStep = nextVisibleIndex(stepIndex, answers) === null;
 
     return (
@@ -393,9 +397,7 @@ export default function Questionnaire() {
         progressLabel={t(langCode, "nav.progress")}
         langCode={langCode}
         exitLabel={t(langCode, "nav.exit")}
-        validationMessage={
-          hasInput && !valid ? t(langCode, "validation.number") : undefined
-        }
+        validationMessage={validationMessage}
         primary={{
           label: t(langCode, isLastVisibleStep ? "nav.submit" : "nav.next"),
           disabled: !valid || submitting,
@@ -406,6 +408,7 @@ export default function Questionnaire() {
           key={field}
           autoFocus={stepIndex === 0}
           value={draft}
+          invalid={Boolean(validationMessage)}
           onChange={(next, badInput) => {
             setNumberDraft(next);
             setBadNumberInput(badInput);
